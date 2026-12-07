@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>貓罐頭乾物比 (DM%) 與磷含量、每 100 大卡價格計算機｜CatRank</title>
+  <meta name="description" content="免費線上貓食乾物比計算機：輸入罐身水分、蛋白質、脂肪與價格，立即算出乾物比（DM%）、碳水比例、每 100 大卡磷含量與真實餵食成本。">
+  <link rel="canonical" href="https://catrank-tw.pages.dev/calculator/">
+  <meta property="og:title" content="貓罐頭乾物比 (DM%) 與磷含量、每 100 大卡價格計算機｜CatRank">
+  <meta property="og:description" content="免費線上貓食乾物比計算機：輸入罐身水分、蛋白質、脂肪與價格，立即算出乾物比（DM%）、碳水比例、每 100 大卡磷含量與真實餵食成本。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://catrank-tw.pages.dev/calculator/">
+  <link rel="stylesheet" href="../static/style.css">
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('catrank-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html">
+        <span>🐾 CatRank 貓罐數據庫</span>
+        <span class="brand-badge" style="color:#0f172a;background:#5eead4;">每 10 天自動查價</span>
+      </a>
+      <nav class="main-nav">
+        <a href="../index.html">總排行</a>
+        <a href="../rank/low-phosphorus-200/index.html">磷＜200 清單</a>
+        <a href="../rank/low-carb-gum-free/index.html">無膠低碳水</a>
+        <a href="../rank/single-protein/index.html">單一肉源</a>
+        <a href="../calculator/index.html">乾物比計算機</a>
+        <a href="../about/index.html">計算規則與揭露</a>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="切換淺色或深色主題">🌙 深色模式</button>
+      </nav>
+    </div>
+  </header>
+  
+    <main class="container">
+      <div class="breadcrumb"><a href="../index.html">首頁</a> ／ 貓罐頭乾物比＆每 100 大卡價格計算機</div>
+      <section class="card">
+        <h1 style="font-size:1.48rem;margin-bottom:8px;">🧮 貓罐頭營養乾物比（DM%）＆每 100 大卡真實成本計算機</h1>
+        <p style="color:var(--text-muted);margin-bottom:18px;">手邊有新買的貓罐頭嗎？輸入罐身背面的「營養分析標示」與售價，1 秒算出扣除水份後的乾物比、磷含量（mg/100kcal）與真實餵食花費。</p>
+        <div class="controls-grid">
+          <div class="control-group"><label>單罐重量 (g)</label><input type="number" id="c_weight" value="80" step="1"></div>
+          <div class="control-group"><label>熱量標示 (kcal / 100g)</label><input type="number" id="c_kcal100" value="108" step="0.1"></div>
+          <div class="control-group"><label>購買單罐平均價格 (台幣)</label><input type="number" id="c_price" value="45" step="0.5"></div>
+          <div class="control-group"><label>水分 (%)</label><input type="number" id="c_moist" value="76" step="0.1"></div>
+          <div class="control-group"><label>粗蛋白質 (%)</label><input type="number" id="c_prot" value="14.5" step="0.1"></div>
+          <div class="control-group"><label>粗脂肪 (%)</label><input type="number" id="c_fat" value="6.2" step="0.1"></div>
+          <div class="control-group"><label>粗纖維 (%)</label><input type="number" id="c_fiber" value="0.4" step="0.1"></div>
+          <div class="control-group"><label>灰分 (%) (未標示可填 1.8)</label><input type="number" id="c_ash" value="1.8" step="0.1"></div>
+          <div class="control-group"><label>磷標示 (%) (例如 0.22% 填 0.22)</label><input type="number" id="c_phos" value="0.22" step="0.01"></div>
+        </div>
+        <div class="spec-grid" id="calcResult">
+          <div class="spec-box"><span class="label">每 100 大卡真實成本</span><span class="val" id="r_cost100" style="color:var(--primary-dark);">-</span></div>
+          <div class="spec-box"><span class="label">單罐總熱量</span><span class="val" id="r_kcalcan">-</span></div>
+          <div class="spec-box"><span class="label">蛋白質乾物比 (DM%)</span><span class="val" id="r_prot_dm">-</span></div>
+          <div class="spec-box"><span class="label">脂肪乾物比 (DM%)</span><span class="val" id="r_fat_dm">-</span></div>
+          <div class="spec-box"><span class="label">碳水乾物比 (DM%)</span><span class="val" id="r_carb_dm">-</span></div>
+          <div class="spec-box"><span class="label">每 100 大卡磷含量</span><span class="val" id="r_p100">-</span></div>
+        </div>
+      </section>
+    </main>
+    <script>
+    (function(){
+      const ids = ['c_weight','c_kcal100','c_price','c_moist','c_prot','c_fat','c_fiber','c_ash','c_phos'];
+      function calc(){
+        const w = parseFloat(document.getElementById('c_weight').value)||80;
+        const k100 = parseFloat(document.getElementById('c_kcal100').value)||100;
+        const pr = parseFloat(document.getElementById('c_price').value)||0;
+        const m = parseFloat(document.getElementById('c_moist').value)||78;
+        const p = parseFloat(document.getElementById('c_prot').value)||0;
+        const f = parseFloat(document.getElementById('c_fat').value)||0;
+        const fb = parseFloat(document.getElementById('c_fiber').value)||0;
+        const a = parseFloat(document.getElementById('c_ash').value)||0;
+        const ph = parseFloat(document.getElementById('c_phos').value)||0;
+
+        const dm = Math.max(1, 100 - m);
+        const carbWet = Math.max(0, 100 - (m + p + f + fb + a));
+        const kcalCan = (w / 100) * k100;
+        const cost100 = kcalCan > 0 ? (pr / kcalCan) * 100 : 0;
+        const p100 = k100 > 0 ? ((ph * 1000) / k100) * 100 : 0;
+
+        document.getElementById('r_cost100').textContent = '$' + cost100.toFixed(1) + ' 元';
+        document.getElementById('r_kcalcan').textContent = kcalCan.toFixed(1) + ' kcal';
+        document.getElementById('r_prot_dm').textContent = ((p / dm) * 100).toFixed(1) + '%';
+        document.getElementById('r_fat_dm').textContent = ((f / dm) * 100).toFixed(1) + '%';
+        document.getElementById('r_carb_dm').textContent = ((carbWet / dm) * 100).toFixed(1) + '%';
+        document.getElementById('r_p100').textContent = Math.round(p100) + ' mg/100kcal';
+      }
+      ids.forEach(id => document.getElementById(id).addEventListener('input', calc));
+      calc();
+    })();
+    </script>
+    
+  <script>
+    (function() {
+      var btn = document.getElementById('themeToggleBtn');
+      if (!btn) return;
+      function syncBtnLabel() {
+        var cur = document.documentElement.getAttribute('data-theme') || 'light';
+        btn.innerHTML = cur === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+      syncBtnLabel();
+      btn.addEventListener('click', function() {
+        var cur = document.documentElement.getAttribute('data-theme') || 'light';
+        var next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('catrank-theme', next); } catch (e) {}
+        syncBtnLabel();
+      });
+    })();
+  </script>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="disclaimer-box">
+        <strong>📋 資料來源、純數學規則與分潤揭露聲明：</strong><br>
+        本站所有營養數據均整理自「農業部寵物食品申報網」公開資料與各品牌公開外包裝營養標示，並依標準數學公式自動換算乾物比（DM%）與每 100 大卡含量，僅供客觀數據檢索參考，不代表任何醫療、保健或生理機能宣稱。實際成分與價格請以最新商品包裝與賣場結帳頁為準。部分賣場連結包含蝦皮推廣分潤參數（不影響您的結帳金額，亦不影響本站依純數學公式計算之客觀排名）。若毛孩有特殊飲食控制需求，請務必諮詢專業獸醫師。
+      </div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center;">
+        <div>© 2026 CatRank 台灣貓罐頭營養與每百大卡比價庫 ｜ 最近自動查價更新：2026-12-07（每 10 天自動巡檢）</div>
+        <div class="footer-links">
+          <a href="../index.html">首頁總表</a>
+          <a href="../rank/cheapest-per-100kcal/index.html">每百大卡最划算</a>
+          <a href="../calculator/index.html">營養換算工具</a>
+          <a href="../about/index.html">關於本站</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

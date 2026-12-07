@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>計算公式、資料來源與分潤揭露｜CatRank 台灣貓罐頭比價庫</title>
+  <meta name="description" content="說明 CatRank 貓罐頭每 100 大卡成本公式、乾物比（DM%）換算方式、每 10 天自動查價機制與蝦皮分潤獨立性聲明。">
+  <link rel="canonical" href="https://catrank-tw.pages.dev/about/">
+  <meta property="og:title" content="計算公式、資料來源與分潤揭露｜CatRank 台灣貓罐頭比價庫">
+  <meta property="og:description" content="說明 CatRank 貓罐頭每 100 大卡成本公式、乾物比（DM%）換算方式、每 10 天自動查價機制與蝦皮分潤獨立性聲明。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://catrank-tw.pages.dev/about/">
+  <link rel="stylesheet" href="../static/style.css">
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('catrank-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html">
+        <span>🐾 CatRank 貓罐數據庫</span>
+        <span class="brand-badge" style="color:#0f172a;background:#5eead4;">每 10 天自動查價</span>
+      </a>
+      <nav class="main-nav">
+        <a href="../index.html">總排行</a>
+        <a href="../rank/low-phosphorus-200/index.html">磷＜200 清單</a>
+        <a href="../rank/low-carb-gum-free/index.html">無膠低碳水</a>
+        <a href="../rank/single-protein/index.html">單一肉源</a>
+        <a href="../calculator/index.html">乾物比計算機</a>
+        <a href="../about/index.html">計算規則與揭露</a>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="切換淺色或深色主題">🌙 深色模式</button>
+      </nav>
+    </div>
+  </header>
+  
+    <main class="container">
+      <div class="breadcrumb"><a href="../index.html">首頁</a> ／ 計算規則與分潤透明揭露</div>
+      <section class="card">
+        <h1 style="font-size:1.45rem;margin-bottom:12px;">📖 關於 CatRank：計算公式、更新頻率與分潤關係說明</h1>
+        <h2 style="font-size:1.1rem;margin:16px 0 6px;">1. 為什麼看「每 100 大卡成本」而不是「單罐價格」？</h2>
+        <p style="color:var(--text-muted);">市售貓主食罐每罐重量（80g～200g）與水分比例（74%～84%）差異極大。一罐 42 元但僅有 65 大卡的罐頭，每 100 大卡實際花費高達 64.6 元；而一罐 78 元但含有 188 大卡的大罐裝，每 100 大卡僅需 41.5 元。本站統一以 <code>箱購單罐均價 ÷ 單罐總熱量 × 100</code> 客觀計算真實餵食成本。</p>
+
+        <h2 style="font-size:1.1rem;margin:16px 0 6px;">2. 乾物比（Dry Matter Basis, DM%）計算公式</h2>
+        <p style="color:var(--text-muted);">
+          • <code>乾物質總量 (%) = 100 - 水分 (%)</code><br>
+          • <code>估算碳水化合物原物 (%) = max(0, 100 - 水分 - 粗蛋白 - 粗脂肪 - 粗纖維 - 灰分)</code><br>
+          • <code>各營養素乾物比 (DM%) = 該營養素原物 (%) ÷ 乾物質總量 (%) × 100</code>
+        </p>
+
+        <h2 style="font-size:1.1rem;margin:16px 0 6px;">3. 每 10 天自動更新機制</h2>
+        <p style="color:var(--text-muted);">本站排程腳本每 10 天自動巡檢公開通路箱購參考售價與農業部寵物食品申報網公開資訊。由於電商平台常有限時折價券或檔期浮動，實際結帳金額請以點擊後之蝦皮賣場頁面顯示為準。</p>
+
+        <h2 style="font-size:1.1rem;margin:16px 0 6px;">4. 與品牌、賣場的分潤關係揭露</h2>
+        <p style="color:var(--text-muted);">本站獨立運作，不屬於任何寵物食品廠商。頁面中之「蝦皮箱購比價」與「找商城」按鈕包含蝦皮分潤計畫推廣參數（Affiliate ID: an_16377280041）。當您透過連結前往購物時，您的結帳價格不會有任何增加，而平台會撥付微薄推廣佣金維持本站自動化主機運作。<strong>所有排行順序 100% 由純數學公式自動決定，絕不因分潤比例調整名次。</strong></p>
+      </section>
+    </main>
+    
+  <script>
+    (function() {
+      var btn = document.getElementById('themeToggleBtn');
+      if (!btn) return;
+      function syncBtnLabel() {
+        var cur = document.documentElement.getAttribute('data-theme') || 'light';
+        btn.innerHTML = cur === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+      syncBtnLabel();
+      btn.addEventListener('click', function() {
+        var cur = document.documentElement.getAttribute('data-theme') || 'light';
+        var next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('catrank-theme', next); } catch (e) {}
+        syncBtnLabel();
+      });
+    })();
+  </script>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="disclaimer-box">
+        <strong>📋 資料來源、純數學規則與分潤揭露聲明：</strong><br>
+        本站所有營養數據均整理自「農業部寵物食品申報網」公開資料與各品牌公開外包裝營養標示，並依標準數學公式自動換算乾物比（DM%）與每 100 大卡含量，僅供客觀數據檢索參考，不代表任何醫療、保健或生理機能宣稱。實際成分與價格請以最新商品包裝與賣場結帳頁為準。部分賣場連結包含蝦皮推廣分潤參數（不影響您的結帳金額，亦不影響本站依純數學公式計算之客觀排名）。若毛孩有特殊飲食控制需求，請務必諮詢專業獸醫師。
+      </div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center;">
+        <div>© 2026 CatRank 台灣貓罐頭營養與每百大卡比價庫 ｜ 最近自動查價更新：2026-12-07（每 10 天自動巡檢）</div>
+        <div class="footer-links">
+          <a href="../index.html">首頁總表</a>
+          <a href="../rank/cheapest-per-100kcal/index.html">每百大卡最划算</a>
+          <a href="../calculator/index.html">營養換算工具</a>
+          <a href="../about/index.html">關於本站</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
