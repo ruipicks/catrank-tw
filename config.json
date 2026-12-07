@@ -1,7 +1,7 @@
 {
   "site_name": "CatRank 台灣貓罐頭營養與每百大卡比價庫",
   "site_tagline": "公開營養標示乾物比換算 × 蝦皮箱購每 100 大卡真實成本排行",
-  "base_url": "https://catrank-tw.pages.dev",
+  "base_url": "https://ruipicks.github.io/catrank-tw",
   "shopee_affiliate_id": "16377280041",
   "shopee_affiliate_code": "an_16377280041",
   "update_interval_days": 10,

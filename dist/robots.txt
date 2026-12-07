@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://catrank-tw.pages.dev/sitemap.xml
+Sitemap: https://ruipicks.github.io/catrank-tw/sitemap.xml

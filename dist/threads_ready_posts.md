@@ -22,7 +22,7 @@
 幫大家算好整箱平均單價跟賣場傳送門了（#分潤）：
 👉 第 1 名 葛蕾特 GranataPet 箱購比價：https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Fsearch%3Fkeyword%3D%25E8%2591%259B%25E8%2595%25BE%25E7%2589%25B9%2520%25E8%25B2%2593%25E4%25B8%25BB%25E9%25A3%259F%25E7%25BD%2590%2520%25E7%25A6%25BD%25E8%2582%2589%2520200g%252012%25E7%25BD%2590&affiliate_id=16377280041&sub_id=cr-box-granatapet-poultry-200
 👉 第 2 名 葛蕾特 GranataPet 箱購比價：https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Fsearch%3Fkeyword%3D%25E8%2591%259B%25E8%2595%25BE%25E7%2589%25B9%2520%25E7%25B2%25BE%25E7%25B7%25BB%25E9%25A3%259F%25E5%2585%2589%2520%25E8%25B2%2593%25E4%25B8%25BB%25E9%25A3%259F%25E7%25BD%2590%2520200g%252012%25E7%25BD%2590&affiliate_id=16377280041&sub_id=cr-box-granatapet-pheasant-ra
-👉 全部 32 款貓罐乾物比＆磷含量即時篩選表：https://catrank-tw.pages.dev
+👉 全部 32 款貓罐乾物比＆磷含量即時篩選表：https://ruipicks.github.io/catrank-tw
 
 ---
 
@@ -42,4 +42,4 @@
 整理好的箱購連結自取（#分潤）：
 👉 怪獸部落 箱購：https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Fsearch%3Fkeyword%3D%25E6%2580%25AA%25E7%258D%25B8%25E9%2583%25A8%25E8%2590%25BD%25201%25E7%25A8%25AE%25E8%2582%2589%2520%25E4%25B8%25BB%25E9%25A3%259F%25E7%25BD%2590%2520%25E9%259B%259E%25E8%2582%2589%2520165g%252012%25E7%25BD%2590&affiliate_id=16377280041&sub_id=cr-box-litomon-1meat-chicken-
 👉 Catpool 貓侍 箱購：https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Fsearch%3Fkeyword%3D%25E8%25B2%2593%25E4%25BE%258D%2520%25E4%25B8%25BB%25E9%25A3%259F%25E7%25BD%2590%2520%25E7%25B4%2594%25E9%259B%259E%25E8%2582%2589%252080g%252024%25E7%25BD%2590&affiliate_id=16377280041&sub_id=cr-box-catpool-chicken-80
-👉 磷＜200 完整篩選表：https://catrank-tw.pages.dev/rank/low-phosphorus-200/
+👉 磷＜200 完整篩選表：https://ruipicks.github.io/catrank-tw/rank/low-phosphorus-200/
