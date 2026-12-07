@@ -95,11 +95,14 @@ def render_layout(config: dict, title: str, description: str, canonical_path: st
     full_url = config["base_url"].rstrip("/") + "/" + canonical_path.lstrip("/")
     esc_title = html.escape(title)
     esc_desc = html.escape(description)
+    gsv = config.get("google_site_verification", "")
+    gsv_meta = f'<meta name="google-site-verification" content="{html.escape(gsv)}" />' if gsv else ""
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {gsv_meta}
   <title>{esc_title}</title>
   <meta name="description" content="{esc_desc}">
   <link rel="canonical" href="{full_url}">
@@ -892,6 +895,9 @@ def build_all():
         f"User-agent: *\nAllow: /\nSitemap: {config['base_url'].rstrip('/')}/sitemap.xml\n",
         encoding="utf-8",
     )
+    g_file = config.get("google_verify_file", "")
+    if g_file:
+        (DIST_DIR / g_file).write_text(f"google-site-verification: {g_file}", encoding="utf-8")
 
     # 9. 一魚兩吃：自動生成適合現有 Threads 帳號發布的「主文無連結＋B1 留言帶蝦皮分潤」推坑文案包
     top3_cheap = cans[:3]
