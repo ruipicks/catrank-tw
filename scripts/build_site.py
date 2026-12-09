@@ -136,7 +136,8 @@ def render_layout(config: dict, title: str, description: str, canonical_path: st
         <a href="{prefix}rank/low-carb-gum-free/index.html">無膠低碳水</a>
         <a href="{prefix}rank/single-protein/index.html">單一肉源</a>
         <a href="{prefix}calculator/index.html">乾物比計算機</a>
-        <a href="{prefix}about/index.html">計算規則與揭露</a>
+        <a href="{prefix}directory/index.html">全站索引</a>
+        <a href="{prefix}about/index.html">規則與揭露</a>
         <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="切換淺色或深色主題">🌙 深色模式</button>
       </nav>
     </div>
@@ -172,6 +173,7 @@ def render_layout(config: dict, title: str, description: str, canonical_path: st
           <a href="{prefix}index.html">首頁總表</a>
           <a href="{prefix}rank/cheapest-per-100kcal/index.html">每百大卡最划算</a>
           <a href="{prefix}calculator/index.html">營養換算工具</a>
+          <a href="{prefix}directory/index.html">全站 132 頁總目錄</a>
           <a href="{prefix}about/index.html">關於本站</a>
         </div>
       </div>
@@ -352,7 +354,10 @@ def build_all():
       </section>
 
       <section class="card">
-        <h2 class="section-title">⚖️ 熱門雙品牌規格與每百大卡成本對決</h2>
+        <div class="section-title">
+          <h2 style="font-size:1.2rem;">⚖️ 熱門雙品牌規格與每百大卡成本對決</h2>
+          <a href="./directory/index.html" style="font-size:0.88rem;font-weight:700;">查看全部 66 組品牌對決與全站索引 →</a>
+        </div>
         <div class="quick-links">{vs_links_html}</div>
       </section>
     </main>
@@ -425,6 +430,29 @@ def build_all():
     }})();
     </script>
     """
+    home_faq_ld = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "貓主食罐怎麼計算哪一款最省錢划算？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": f"單看單罐售價容易因水分（74%～84%）與容量（80g～200g）不同而失真。以箱購單罐均價除以單罐總熱量換算「每 100 大卡真實成本」，目前收錄款式中最低約每百大卡 {cans[0]['cost_per_100kcal']} 元（{cans[0]['brand_name']} {cans[0]['flavor']}）。"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "如何查詢磷含量低於 200 mg/100kcal 的貓主食罐？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "可直接使用本站「磷含量 ＜ 200 mg/100kcal」快速篩選功能，對照各品牌公開標示之每百大卡磷含量、蛋白質乾物比（DM%）與碳水乾物比。"
+                }
+            }
+        ]
+    }, ensure_ascii=False)
+
     write_page(
         "index.html",
         render_layout(
@@ -433,6 +461,7 @@ def build_all():
             "台灣市售 32 款熱門貓主食罐公開營養標示乾物比換算、磷含量 (mg/100kcal) 篩選與蝦皮箱購每 100 大卡真實成本排行榜。",
             "",
             home_body,
+            extra_head=f'<script type="application/ld+json">{home_faq_ld}</script>',
             depth=0,
         ),
         sitemap_urls,
@@ -881,7 +910,57 @@ def build_all():
         config["base_url"],
     )
 
-    # 8. 生成 sitemap.xml 與 robots.txt
+    # 7.5 全站平面總目錄頁 (/directory/index.html) - 讓 Googlebot 從已收錄首頁 1 層點擊直達全站 132 頁！
+    dir_ranks = "".join(
+        f'<li><a href="../rank/{rc["slug"]}/index.html">{html.escape(rc["title"])}</a></li>'
+        for rc in rank_categories
+    )
+    dir_brands = "".join(
+        f'<a class="quick-link-card" href="../brand/{b["id"]}/index.html">{html.escape(b["name"])} ({len(b["items"])}款)</a>'
+        for b in brands.values()
+    )
+    dir_cans = "".join(
+        f'<li><a href="../can/{c["id"]}/index.html">{html.escape(c["brand_name"])}｜{html.escape(c["series"])} - {html.escape(c["flavor"])} ({c["weight_g"]}g) — ${c["cost_per_100kcal"]}/100kcal · 磷 {c["phosphorus_mg_100kcal"]}mg</a></li>'
+        for c in cans
+    )
+    dir_vs = "".join(
+        f'<a class="quick-link-card" href="../vs/{ba["id"]}-vs-{bb["id"]}/index.html">{html.escape(ba["name"])} vs {html.escape(bb["name"])}</a>'
+        for ba, bb in itertools.combinations(brand_list, 2)
+    )
+    dir_body = f"""
+    <main class="container">
+      <div class="breadcrumb"><a href="../index.html">首頁</a> ／ 全站數據頁面總目錄</div>
+      <section class="card">
+        <h1 style="font-size:1.45rem;margin-bottom:8px;">🗂️ CatRank 全站貓主食罐數據與品牌 PK 總目錄</h1>
+        <p style="color:var(--text-muted);margin-bottom:16px;">一頁快速檢索本站收錄之全部專題排行榜、{len(brands)} 大品牌專頁、{len(cans)} 款單品乾物比詳情頁與 66 組雙品牌比較頁。</p>
+        <h2 style="font-size:1.12rem;margin:16px 0 8px;">📊 專題數據排行榜</h2>
+        <ul style="padding-left:20px;margin-bottom:18px;line-height:1.9;">{dir_ranks}</ul>
+        <h2 style="font-size:1.12rem;margin:16px 0 10px;">🏷️ 各品牌完整營養數據專頁</h2>
+        <div class="quick-links">{dir_brands}</div>
+        <h2 style="font-size:1.12rem;margin:20px 0 10px;">⚖️ 全部 66 組雙品牌正面數據對決</h2>
+        <div class="quick-links">{dir_vs}</div>
+        <h2 style="font-size:1.12rem;margin:20px 0 8px;">🥫 全部 {len(cans)} 款貓主食罐單品換算頁</h2>
+        <ul style="padding-left:20px;line-height:1.85;">{dir_cans}</ul>
+      </section>
+    </main>
+    """
+    write_page(
+        "directory/index.html",
+        render_layout(
+            config,
+            "全站貓主食罐品牌 PK 與單品營養數據總目錄｜CatRank",
+            "CatRank 台灣貓罐頭比價庫全站索引：收錄 12 大品牌、32 款主食罐單品乾物比與 66 組雙品牌價格磷含量對決連結。",
+            "directory/",
+            dir_body,
+            depth=1,
+        ),
+        sitemap_urls,
+        config["base_url"],
+    )
+
+    # 8. 生成 sitemap.xml、robots.txt 與 IndexNow 驗證金鑰檔
+    indexnow_key = config.get("indexnow_key", "c8f92a4e71b34d509e1a6b8c2d4f7e3a")
+    (DIST_DIR / f"{indexnow_key}.txt").write_text(indexnow_key, encoding="utf-8")
     today_iso = config["last_updated"]
     sitemap_items = "\n".join(
         f"  <url><loc>{html.escape(u)}</loc><lastmod>{today_iso}</lastmod></url>"
